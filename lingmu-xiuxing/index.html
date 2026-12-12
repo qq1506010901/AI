@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>灵木修行 · 离线单机版</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312261f'/%3E%3Ccircle cx='32' cy='23' r='16' fill='%2379d39b'/%3E%3Cpath d='M27 34h10l5 20H22z' fill='%23eac174'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="eyebrow">离线修行手札</span>
+        <h1>灵木修行</h1>
+        <p>一斧一机缘，轻装闯十关</p>
+      </div>
+      <div class="resource-strip" aria-label="游戏进度">
+        <div class="resource"><span>灵木境界</span><strong id="tree-level">1 级</strong></div>
+        <div class="resource"><span>灵木材料</span><strong id="materials">0</strong></div>
+        <div class="resource"><span>历练进度</span><strong id="stage-progress">0 / 10</strong></div>
+        <div class="resource save-resource"><span>本地存档</span><strong id="save-status">正在读取</strong></div>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <aside class="panel character-panel" aria-labelledby="character-title">
+        <div class="section-heading">
+          <div><span class="eyebrow">修行者</span><h2 id="character-title">装备与属性</h2></div>
+        </div>
+        <div id="stats" class="stats-grid" aria-label="最终属性"></div>
+        <div class="divider"></div>
+        <h3 class="subheading">当前装备</h3>
+        <div id="equipment" class="equipment-grid"></div>
+      </aside>
+
+      <section class="play-panel" aria-labelledby="tree-title">
+        <div class="scene-copy">
+          <span class="eyebrow">静心 · 凝神 · 挥斧</span>
+          <h2 id="tree-title">夜林灵木</h2>
+          <p>每次挥斧都会获得一件装备，灵木境界越高，机缘越盛。</p>
+        </div>
+
+        <div class="forest-scene">
+          <svg viewBox="0 0 640 420" role="img" aria-labelledby="forest-title forest-desc">
+            <title id="forest-title">夜色中的灵木</title>
+            <desc id="forest-desc">月光照着一棵枝叶繁茂的灵木，地面散落着柔和灵光。</desc>
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#102a28"></stop>
+                <stop offset="1" stop-color="#1d3c2b"></stop>
+              </linearGradient>
+              <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#493525"></stop>
+                <stop offset="0.5" stop-color="#89603a"></stop>
+                <stop offset="1" stop-color="#3c2c21"></stop>
+              </linearGradient>
+              <radialGradient id="leaf" cx="40%" cy="30%" r="70%">
+                <stop offset="0" stop-color="#76c98d"></stop>
+                <stop offset="1" stop-color="#1d5d45"></stop>
+              </radialGradient>
+            </defs>
+            <rect width="640" height="420" rx="28" fill="url(#sky)"></rect>
+            <circle cx="510" cy="82" r="42" fill="#f3dfaa" opacity="0.88"></circle>
+            <circle cx="492" cy="67" r="42" fill="#132f29"></circle>
+            <path d="M0 250 L110 145 L210 250 L330 120 L480 250 L570 165 L640 235 V420 H0Z" fill="#16372e" opacity="0.8"></path>
+            <path d="M0 295 Q150 240 320 290 T640 280 V420 H0Z" fill="#1b4936"></path>
+            <ellipse cx="322" cy="370" rx="215" ry="30" fill="#0c2019" opacity="0.65"></ellipse>
+            <g id="tree-visual" class="tree-visual">
+              <path d="M278 354 Q304 278 286 205 Q280 168 312 135 Q332 174 335 214 Q359 188 390 170 Q372 215 343 239 Q352 296 372 354Z" fill="url(#trunk)"></path>
+              <path d="M310 342 Q325 275 315 220" fill="none" stroke="#b58a54" stroke-width="9" stroke-linecap="round" opacity="0.45"></path>
+              <g fill="url(#leaf)">
+                <circle cx="238" cy="175" r="82"></circle>
+                <circle cx="327" cy="135" r="98"></circle>
+                <circle cx="411" cy="176" r="79"></circle>
+                <circle cx="292" cy="210" r="78"></circle>
+                <circle cx="377" cy="218" r="69"></circle>
+              </g>
+              <g fill="#a8e3a7" opacity="0.42">
+                <circle cx="260" cy="125" r="19"></circle>
+                <circle cx="344" cy="83" r="23"></circle>
+                <circle cx="401" cy="145" r="16"></circle>
+              </g>
+              <path d="M280 354 Q320 334 372 354 L390 374 H260Z" fill="#254b32"></path>
+            </g>
+            <g fill="#f4cf78">
+              <circle cx="154" cy="265" r="3"><animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"></animate></circle>
+              <circle cx="465" cy="277" r="4"><animate attributeName="opacity" values="1;0.2;1" dur="4s" repeatCount="indefinite"></animate></circle>
+              <circle cx="420" cy="330" r="2.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" repeatCount="indefinite"></animate></circle>
+            </g>
+          </svg>
+        </div>
+
+        <div class="chop-controls">
+          <button id="chop" class="button primary chop-button" type="button">砍伐灵木</button>
+          <span class="control-hint">无需体力 · 离线掉落</span>
+        </div>
+        <div class="upgrade-row">
+          <button id="upgrade" class="button secondary" type="button">提升灵木境界</button>
+          <span id="upgrade-cost" class="cost-label">消耗 20 材料</span>
+        </div>
+        <div id="drop" class="drop-card" aria-live="polite">
+          <span class="empty-note">挥斧之后，新获得的机缘会在这里显现。</span>
+        </div>
+      </section>
+
+      <aside class="panel inventory-panel" aria-label="背包与战斗">
+        <div class="tabs" role="tablist" aria-label="功能切换">
+          <button id="tab-bag" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="bag-panel" data-tab="bag-panel">背包</button>
+          <button id="tab-battle" class="tab" type="button" role="tab" aria-selected="false" aria-controls="battle-panel" data-tab="battle-panel">历练</button>
+        </div>
+
+        <section id="bag-panel" role="tabpanel" aria-labelledby="tab-bag">
+          <div class="section-heading compact">
+            <h2>行囊</h2>
+            <span id="bag-count" class="count-badge">0 / 30</span>
+          </div>
+          <p class="panel-hint">比较属性后换装，不需要的装备可分解为灵木材料。</p>
+          <div id="bag" class="item-list"></div>
+        </section>
+
+        <section id="battle-panel" role="tabpanel" aria-labelledby="tab-battle" hidden>
+          <div class="section-heading compact"><h2>十关历练</h2></div>
+          <p class="panel-hint">自动回合制战斗。胜利获得材料并解锁下一关，失败没有损失。</p>
+          <div id="stages" class="stage-list"></div>
+          <div id="battle-log" class="battle-log" aria-live="polite">
+            <span class="empty-note">选择已解锁的关卡开始挑战。</span>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer-bar">
+      <p id="notice" role="status">灵木已就绪，开始你的第一次挥斧。</p>
+      <button id="reset" class="text-button" type="button">重新开始</button>
+    </footer>
+  </div>
+
+  <dialog id="reset-dialog" class="confirm-dialog">
+    <form method="dialog">
+      <span class="eyebrow">慎重抉择</span>
+      <h2>放下这段修行？</h2>
+      <p>重新开始会清除灵木、装备、材料和关卡进度，此操作无法撤销。</p>
+      <div class="dialog-actions">
+        <button class="button secondary" value="cancel">保留进度</button>
+        <button id="confirm-reset" class="button danger" value="confirm">确认重开</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
